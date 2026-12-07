@@ -20,6 +20,27 @@ wget -O /usr/bin/.lanpeek.new https://raw.githubusercontent.com/it-full/lanpeek/
 
 ---
 
+## 🗑 Удаление
+
+На роутере:
+
+```sh
+wget -O /tmp/lanpeek-uninstall.sh https://raw.githubusercontent.com/it-full/lanpeek/main/uninstall.sh && tail -n1 /tmp/lanpeek-uninstall.sh | grep -qx '# LANPEEK-UNINSTALL-EOF' && sh /tmp/lanpeek-uninstall.sh
+```
+
+Скрипт останавливает сбор, если он ещё идёт, удаляет `/usr/bin/lanpeek`, снимает
+таблицу `inet lanpeek_capture`, чистит `/tmp/lanpeek.*` и возвращает
+`dnsmasq logqueries`, если сбор был прерван и исходное значение сохранилось.
+
+Про `tcpdump-mini` скрипт спрашивает отдельно: `y` / `д` - удалить, любой другой
+ответ или пустой ввод - оставить. Пакет мог стоять не из-за lanpeek. Если
+ответить негде (нет терминала), пакет не трогается. `opkg` зависимость
+`libpcap` сам не снимает.
+
+Повторный запуск безопасен: чего уже нет, скрипт пропускает.
+
+---
+
 ## 🕸 Зачем SNI
 
 `dnsmasq` видит запрос, только если клиент спросил роутер. Часто он не спрашивает:

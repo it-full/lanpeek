@@ -15,7 +15,7 @@ SNI_ERR_FILE="/tmp/lanpeek.tcpdump.err"
 DNS_PID_FILE="/tmp/lanpeek.logread.pid"
 NFT_FILE="/tmp/lanpeek.nft"
 TTY_DEV="/dev/tty"
-LANPEEK_VERSION="0.0.1"
+LANPEEK_VERSION="0.0.2"
 
 # Обновление только из меню, по последнему релизу, а не по ветке: в ветку
 # попадает и работа в процессе. LANPEEK_SCRIPT_URL перекрывает всё и берёт файл напрямую.
